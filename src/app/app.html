@@ -1,0 +1,85 @@
+<div class="parallax-container">
+  <nav class="navbar navbar-expand-lg main-navbar">
+    <div class="container-fluid">
+      <a
+        class="navbar-brand"
+        routerLink="/home"
+        (click)="closeMobileMenu()"
+        [attr.aria-label]="'brand.aria' | translate"
+      >
+        <img src="assets/images/mg_logo.png" [alt]="'brand.alt' | translate" />
+      </a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        aria-controls="navbarNav"
+        [attr.aria-expanded]="isMenuOpen"
+        [attr.aria-label]="'nav.toggle' | translate"
+        (click)="toggleMobileMenu()"
+      >
+        <span class="navbar-toggler-icon">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav" [class.show]="isMenuOpen">
+        <ul class="navbar-nav ml-auto">
+          @for (link of navLinks; track link.path) {
+            <li class="nav-item" routerLinkActive="active">
+              <a
+                class="nav-link"
+                [routerLink]="link.path"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: link.path === '/home' }"
+                (click)="closeMobileMenu()"
+              >{{ link.label | translate }}</a>
+            </li>
+          }
+        </ul>
+
+        <label class="language-control">
+          <span class="sr-only">{{ 'language.label' | translate }}</span>
+          <select
+            [value]="i18n.language()"
+            [attr.aria-label]="'language.label' | translate"
+            (change)="changeLanguage($event)"
+          >
+            <option value="en">English</option>
+            <option value="es">Español</option>
+          </select>
+          <i class="fa-solid fa-globe" aria-hidden="true"></i>
+        </label>
+      </div>
+    </div>
+  </nav>
+
+  <main [class]="'route-stage ' + routeAnimationClass()">
+    <router-outlet (activate)="onRouteActivate()"></router-outlet>
+  </main>
+
+  <section class="footer-directory" [attr.aria-label]="'footer.directory' | translate">
+    <div class="container footer-directory__grid">
+      <div class="footer-directory__group">
+        <h2>{{ 'footer.aboutHeading' | translate }}</h2>
+        <a routerLink="/about">{{ 'footer.about' | translate }}</a>
+        <a routerLink="/team">{{ 'footer.team' | translate }}</a>
+        <a routerLink="/services">{{ 'footer.services' | translate }}</a>
+        <a routerLink="/contact">{{ 'footer.offices' | translate }}</a>
+        <a routerLink="/contact">{{ 'footer.contact' | translate }}</a>
+      </div>
+
+      <div class="footer-directory__group">
+        <h2>{{ 'footer.resourcesHeading' | translate }}</h2>
+        <a href="mailto:admon@mukherjeegonzalez.com.mx?subject=Publications">{{ 'footer.publications' | translate }}</a>
+        <a href="mailto:admon@mukherjeegonzalez.com.mx?subject=Newsletter">{{ 'footer.newsletter' | translate }}</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>{{ 'footer.copyright' | translate }} &copy; {{ year }} MukherjeeGonzález</p>
+    </div>
+  </footer>
+</div>

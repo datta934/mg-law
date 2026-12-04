@@ -1,0 +1,17 @@
+<section class="route-content" id="aboutus">
+  <h1 class="section-title text-center">{{ 'about.title' | translate }}</h1>
+  <div class="container-fluid about-grid">
+    <div class="row">
+      @for (item of aboutItems; track item.text) {
+        <div class="col-12 col-md-4 about-column">
+          <article class="about-item">
+            @if (item.title) {
+              <h2 class="about-item-title">{{ item.title | translate }}</h2>
+            }
+            <p class="about-item-copy">{{ item.text | translate }}</p>
+          </article>
+        </div>
+      }
+    </div>
+  </div>
+</section>

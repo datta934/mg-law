@@ -1,0 +1,47 @@
+<section class="bg-grey route-content" id="contact">
+  <div class="container">
+    <h1 class="section-title text-center">{{ 'contact.title' | translate }}</h1>
+    <div class="section-body">
+      <div class="row col-spacing contact-layout">
+        <div class="col-12 col-md-5">
+          <p class="contact-text">{{ 'contact.intro' | translate }}</p>
+          <p>
+            {{ 'contact.orEmail' | translate }}<br />
+            <a href="mailto:admon@mukherjeegonzalez.com.mx">admon@mukherjeegonzalez.com.mx</a>
+          </p>
+          <div>
+            {{ 'contact.addressTitle' | translate }}:
+            <address>{{ 'contact.address' | translate }}</address>
+          </div>
+          <div>
+            {{ 'contact.phoneTitle' | translate }}:
+            <p>(+52) (442) 229 0825</p>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-7">
+          <form class="contact row" id="contact-form" (submit)="onContactSubmit($event)">
+            <div class="form-group col-6">
+              <input type="text" class="form-control" [placeholder]="'contact.name' | translate" [attr.aria-label]="'contact.name' | translate" name="name" required />
+            </div>
+            <div class="form-group col-6">
+              <input type="tel" class="form-control" [placeholder]="'contact.phone' | translate" [attr.aria-label]="'contact.phone' | translate" name="phone" required />
+            </div>
+            <div class="form-group col-12">
+              <input type="email" class="form-control" [placeholder]="'contact.email' | translate" [attr.aria-label]="'contact.email' | translate" name="email" required />
+            </div>
+            <div class="form-group col-12">
+              <input type="text" class="form-control" [placeholder]="'contact.subject' | translate" [attr.aria-label]="'contact.subject' | translate" name="subject" required />
+            </div>
+            <div class="form-group col-12">
+              <textarea class="form-control" [placeholder]="'contact.message' | translate" [attr.aria-label]="'contact.message' | translate" name="message" required></textarea>
+            </div>
+            <div class="form-group col-12 mt-2">
+              <button class="btn btn-primary form-control" type="submit">{{ 'contact.send' | translate }}</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

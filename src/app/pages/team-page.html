@@ -1,0 +1,84 @@
+<section id="team" class="team-page route-content">
+  <div class="container">
+    <header>
+      <h1 class="section-title">{{ 'team.title' | translate }}</h1>
+      <p class="team-intro">{{ 'team.intro' | translate }}</p>
+    </header>
+
+    <div class="lawyer-grid">
+      @for (lawyer of lawyers; track lawyer.image; let i = $index) {
+        <button
+          type="button"
+          class="lawyer-card"
+          (click)="openLawyerModal(lawyer, $event)"
+          [attr.aria-label]="i18n.translate('team.openProfile') + ' ' + (i + 1)"
+        >
+          <span class="lawyer-card__photo">
+            <img [src]="lawyer.image" [alt]="lawyer.photoAlt | translate" loading="lazy" decoding="async" />
+          </span>
+          <span class="lawyer-card__details">
+            <span class="lawyer-card__name">{{ lawyer.name || ('team.lawyer' | translate) }}</span>
+            @if (lawyer.designation) {
+              <span class="lawyer-card__designation">{{ lawyer.designation | translate }}</span>
+            }
+            <span class="lawyer-card__action">{{ 'team.viewProfile' | translate }}</span>
+          </span>
+        </button>
+      }
+    </div>
+
+    <figure class="team-group">
+      <img src="assets/images/team/8.jpg" [alt]="'team.groupPhoto' | translate" loading="lazy" decoding="async" />
+      <figcaption>
+        <p class="team-group__quote">{{ 'team.quote' | translate }}</p>
+        <p class="team-group__caption">{{ 'team.groupCaption' | translate }}</p>
+      </figcaption>
+    </figure>
+  </div>
+
+  <dialog
+    #lawyerDialog
+    class="lawyer-modal"
+    aria-labelledby="lawyer-dialog-title"
+    (click)="onLawyerDialogClick($event)"
+    (close)="onLawyerDialogClose()"
+  >
+    @if (selectedLawyer(); as lawyer) {
+      <div class="lawyer-modal__layout">
+        <img class="lawyer-modal__photo" [src]="lawyer.image" [alt]="lawyer.photoAlt | translate" />
+        <div class="lawyer-modal__content">
+          <button
+            type="button"
+            class="lawyer-modal__close"
+            autofocus
+            (click)="closeLawyerModal()"
+            [attr.aria-label]="'team.closeProfile' | translate"
+          >
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+          <h2 id="lawyer-dialog-title">{{ lawyer.name || ('team.lawyer' | translate) }}</h2>
+          @if (lawyer.designation) {
+            <p class="lawyer-modal__designation">{{ lawyer.designation | translate }}</p>
+          }
+          @if (lawyer.email || lawyer.location) {
+            <div class="lawyer-modal__details">
+              @if (lawyer.email) {
+                <p>
+                  <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                  <a [href]="'mailto:' + lawyer.email">{{ lawyer.email }}</a>
+                </p>
+              }
+              @if (lawyer.location) {
+                <p>
+                  <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                  <span>{{ lawyer.location | translate }}</span>
+                </p>
+              }
+            </div>
+          }
+          <p class="lawyer-modal__bio">{{ lawyer.bio ? (lawyer.bio | translate) : ('team.profileIntro' | translate) }}</p>
+        </div>
+      </div>
+    }
+  </dialog>
+</section>
