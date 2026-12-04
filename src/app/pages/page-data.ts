@@ -80,7 +80,7 @@ export const SERVICE_SECTIONS: ServiceSection[] = [
 
 export const LAWYERS: Lawyer[] = [
   {
-    image: 'assets/images/team/1.jpg',
+    image: 'assets/images/team/1.webp',
     photoAlt: 'team.photo1',
     name: 'Budhaditya Mukherjee',
     designation: 'team.budhaditya.title',
@@ -89,7 +89,7 @@ export const LAWYERS: Lawyer[] = [
     bio: 'team.budhaditya.bio',
   },
   {
-    image: 'assets/images/team/2.jpg',
+    image: 'assets/images/team/2.webp',
     photoAlt: 'team.photo2',
     name: 'Francisco González',
     designation: 'team.francisco.title',
@@ -97,9 +97,9 @@ export const LAWYERS: Lawyer[] = [
     location: 'team.francisco.location',
     bio: 'team.francisco.bio',
   },
-  { image: 'assets/images/team/3.jpg', photoAlt: 'team.photo3' },
-  { image: 'assets/images/team/4.jpg', photoAlt: 'team.photo4' },
-  { image: 'assets/images/team/5.jpg', photoAlt: 'team.photo5' },
-  { image: 'assets/images/team/6.jpg', photoAlt: 'team.photo6' },
-  { image: 'assets/images/team/7.jpg', photoAlt: 'team.photo7' },
+  { image: 'assets/images/team/3.webp', photoAlt: 'team.photo3' },
+  { image: 'assets/images/team/4.webp', photoAlt: 'team.photo4' },
+  { image: 'assets/images/team/5.webp', photoAlt: 'team.photo5' },
+  { image: 'assets/images/team/6.webp', photoAlt: 'team.photo6' },
+  { image: 'assets/images/team/7.webp', photoAlt: 'team.photo7' },
 ];

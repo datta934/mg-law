@@ -32,7 +32,7 @@
               {
                 "glob": "**/*",
                 "input": "public",
-                "ignore": ["index.html"]
+                "ignore": ["index.html", "404.html", "**/*.jpg"]
               }
             ],
             "styles": [

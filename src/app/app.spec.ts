@@ -87,7 +87,7 @@ describe('App', () => {
 
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelectorAll('.lawyer-card')).toHaveLength(7);
-    expect(compiled.querySelector('.team-group img')?.getAttribute('src')).toBe('assets/images/team/8.jpg');
+    expect(compiled.querySelector('.team-group img')?.getAttribute('src')).toBe('assets/images/team/8.webp');
     expect(compiled.querySelector('.lawyer-modal')?.getAttribute('aria-labelledby')).toBe('lawyer-dialog-title');
   });
 });
